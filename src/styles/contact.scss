@@ -6,17 +6,17 @@
   bottom: 0;
   z-index: -1;
 
-  @include respond-to('tablet') {
+  @include respond-to("tablet") {
     height: $footer-height-tablet;
     padding-top: 120px;
   }
 
-  @include respond-to('desktop') {
+  @include respond-to("desktop") {
     height: $footer-height-desktop;
   }
 
   &__content {
-    @include respond-to('desktop') {
+    @include respond-to("desktop") {
       display: flex;
       flex-wrap: wrap;
     }
@@ -25,7 +25,7 @@
   &__title {
     @include section-title-style;
 
-    @include respond-to('desktop') {
+    @include respond-to("desktop") {
       width: 100%;
     }
   }
@@ -35,7 +35,7 @@
     flex-direction: column;
     gap: 16px;
 
-    @include respond-to('desktop') {
+    @include respond-to("desktop") {
       flex: 0 0 500px;
       margin-right: 110px;
     }
@@ -59,33 +59,27 @@
       color: #7e7e83;
     }
 
-    @include respond-to('desktop') {
-      &:hover {
-        outline: 1px solid $outline-color;
-      }
+    &:hover {
+      outline: 1px solid $outline-color;
     }
-  }
 
-  &__name {
     &:focus {
       outline: 1px solid $accent-color;
     }
-  }
 
-  &__email {
-    &:focus {
-      outline: 1px solid $accent-color;
+    &:autofill,
+    &:-webkit-autofill {
+      appearance: none;
+      box-shadow: 0 0 0 1000px $bg-color inset !important;
+      caret-color: $text-color;
+      -webkit-text-fill-color: $text-color !important;
     }
   }
 
-  &__message {
+  textarea#{&}__message {
     height: 148px;
     padding-top: 14px;
     resize: none;
-
-    &:focus {
-      outline: 1px solid $accent-color;
-    }
   }
 
   &__button {
@@ -93,7 +87,7 @@
 
     @include button-style($button-text-color, $text-color);
 
-    @include respond-to('desktop') {
+    @include respond-to("desktop") {
       width: 100%;
     }
   }
@@ -104,11 +98,11 @@
     flex-direction: column;
     gap: 24px;
 
-    @include respond-to('tablet') {
+    @include respond-to("tablet") {
       margin-top: 80px;
     }
 
-    @include respond-to('desktop') {
+    @include respond-to("desktop") {
       margin: 0;
     }
   }
@@ -126,7 +120,7 @@
     color: #191919;
     transition: color $transition-duration $animation-timing-function;
 
-    @include respond-to('desktop') {
+    @include respond-to("desktop") {
       &:hover {
         color: $accent-color;
       }
